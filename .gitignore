@@ -3,3 +3,8 @@
 .vs/
 *.user
 *.suo
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
