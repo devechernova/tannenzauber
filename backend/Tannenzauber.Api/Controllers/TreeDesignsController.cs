@@ -130,4 +130,36 @@ public async Task<ActionResult<TreeDesignDto>> Create(
         new { id = design.Id },
         result);
 }
+[HttpPut("{id}")]
+public async Task<IActionResult> Update(
+    int id, UpdateTreeDesignDto dto)
+{
+    var design = await _context.TreeDesigns
+        .Include(t => t.Decorations)
+        .FirstOrDefaultAsync(t => t.Id == id);
+
+    if (design == null)
+    {
+        return NotFound();
+    }
+
+    design.Name = dto.Name;
+    design.TreeType = dto.TreeType;
+
+    _context.Decorations.RemoveRange(design.Decorations);
+
+    design.Decorations = dto.Decorations.Select(d => new Decoration
+    {
+        Type = d.Type,
+        Color = d.Color,
+        PositionX = d.PositionX,
+        PositionY = d.PositionY,
+        Scale = d.Scale,
+        Rotation = d.Rotation
+    }).ToList();
+
+    await _context.SaveChangesAsync();
+
+    return NoContent();
+}
 }
