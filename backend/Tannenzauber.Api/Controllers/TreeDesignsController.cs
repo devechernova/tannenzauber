@@ -73,4 +73,61 @@ public class TreeDesignsController : ControllerBase
 
         return Ok(design);
     }
+    [HttpPost]
+public async Task<ActionResult<TreeDesignDto>> Create(
+    CreateTreeDesignDto dto)
+{
+    var fortuneIds = await _context.Fortunes
+        .Select(f => f.Id)
+        .ToListAsync();
+
+    if (fortuneIds.Count == 0)
+    {
+        return Problem("No fortunes available.");
+    }
+
+    var randomFortuneId = fortuneIds[
+        Random.Shared.Next(fortuneIds.Count)];
+
+    var design = new TreeDesign
+    {
+        Name = dto.Name,
+        TreeType = dto.TreeType,
+        CreatedAt = DateTime.UtcNow,
+
+        Decorations = dto.Decorations.Select(d => new Decoration
+        {
+            Type = d.Type,
+            Color = d.Color,
+            PositionX = d.PositionX,
+            PositionY = d.PositionY,
+            Scale = d.Scale,
+            Rotation = d.Rotation
+        }).ToList(),
+
+        FortuneAssignment = new FortuneAssignment
+        {
+            FortuneId = randomFortuneId,
+            AssignedAt = DateTime.UtcNow
+        }
+    };
+
+    _context.TreeDesigns.Add(design);
+
+    await _context.SaveChangesAsync();
+
+    var result = new TreeDesignDto
+    {
+        Id = design.Id,
+        Name = design.Name,
+        TreeType = design.TreeType,
+        CreatedAt = design.CreatedAt,
+        Decorations = dto.Decorations
+    };
+
+    return CreatedAtAction(
+        nameof(GetById),
+        new { id = design.Id },
+        result);
+}
 }
