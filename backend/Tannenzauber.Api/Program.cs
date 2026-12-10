@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Tannenzauber.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(
