@@ -187,4 +187,34 @@ public class TreeDesignsController : ControllerBase
 
         return NoContent();
     }
+    [HttpGet("{id}/fortune")]
+    public async Task<ActionResult<FortuneDto>> GetFortune(int id)
+    {
+        var assignment = await _context.FortuneAssignments
+            .AsNoTracking()
+            .Include(f => f.Fortune)
+            .FirstOrDefaultAsync(f => f.TreeDesignId == id);
+
+        if (assignment == null)
+        {
+            return NotFound();
+        }
+
+        var availableAt = FortuneAvailableAt;
+
+        var isRevealed = assignment.RevealedAt.HasValue;
+        var isAvailable = isRevealed ||
+            DateTimeOffset.UtcNow >= availableAt;
+
+        var result = new FortuneDto
+        {
+            IsAvailable = isAvailable,
+            IsRevealed = isRevealed,
+            AvailableAt = availableAt.UtcDateTime,
+            RevealedAt = assignment.RevealedAt,
+            Text = isRevealed ? assignment.Fortune.Text : null
+        };
+
+        return Ok(result);
+    }
 }
