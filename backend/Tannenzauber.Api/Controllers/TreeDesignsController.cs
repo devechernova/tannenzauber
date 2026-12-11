@@ -11,11 +11,19 @@ namespace Tannenzauber.Api.Controllers;
 public class TreeDesignsController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
+    private readonly IConfiguration _configuration;
 
-    public TreeDesignsController(ApplicationDbContext context)
+    public TreeDesignsController(
+        ApplicationDbContext context,
+        IConfiguration configuration)
     {
         _context = context;
+        _configuration = configuration;
     }
+
+    private DateTimeOffset FortuneAvailableAt =>
+        _configuration.GetValue<DateTimeOffset>(
+            "NewYear:FortuneAvailableAt");
 
     [HttpGet]
     public async Task<ActionResult<List<TreeDesignDto>>> GetAll()
