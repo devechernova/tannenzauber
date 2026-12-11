@@ -211,8 +211,50 @@ public class TreeDesignsController : ControllerBase
             IsAvailable = isAvailable,
             IsRevealed = isRevealed,
             AvailableAt = availableAt.UtcDateTime,
-            RevealedAt = assignment.RevealedAt,
+            RevealedAt = assignment.RevealedAt.HasValue
+    ? DateTime.SpecifyKind(assignment.RevealedAt.Value, DateTimeKind.Utc)
+    : null,
             Text = isRevealed ? assignment.Fortune.Text : null
+        };
+
+        return Ok(result);
+    }
+    [HttpPost("{id}/fortune/reveal")]
+    public async Task<ActionResult<FortuneDto>> RevealFortune(int id)
+    {
+        var assignment = await _context.FortuneAssignments
+            .Include(f => f.Fortune)
+            .FirstOrDefaultAsync(f => f.TreeDesignId == id);
+
+        if (assignment == null)
+        {
+            return NotFound();
+        }
+
+        var availableAt = FortuneAvailableAt;
+        var now = DateTimeOffset.UtcNow;
+
+        if (!assignment.RevealedAt.HasValue)
+        {
+            if (now < availableAt)
+            {
+                return Conflict("Nur noch ein bisschen Geduld! Warte bis Mitternacht – dann wird dein Geheimnis gelüftet.");
+            }
+
+            assignment.RevealedAt = now.UtcDateTime;
+
+            await _context.SaveChangesAsync();
+        }
+
+        var result = new FortuneDto
+        {
+            IsAvailable = true,
+            IsRevealed = true,
+            AvailableAt = availableAt.UtcDateTime,
+            RevealedAt = assignment.RevealedAt.HasValue
+    ? DateTime.SpecifyKind(assignment.RevealedAt.Value, DateTimeKind.Utc)
+    : null,
+            Text = assignment.Fortune.Text
         };
 
         return Ok(result);
