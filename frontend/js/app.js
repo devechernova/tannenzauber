@@ -864,3 +864,67 @@ newDesignButton.addEventListener("click", () => {
         resetTreeDesign();
     }
 });
+
+// New Year countdown
+let newYearTime = null;
+let serverTimeOffset = 0;
+let countdownInterval = null;
+
+async function initializeCountdown() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/new-year`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        newYearTime = new Date(data.availableAt).getTime();
+
+        serverTimeOffset =
+            new Date(data.serverTime).getTime() - Date.now();
+
+        clearInterval(countdownInterval);
+
+        countdownInterval = setInterval(updateCountdown, 1000);
+
+        updateCountdown();
+    } catch (error) {
+        console.error("Fehler beim Laden des Countdowns:", error);
+    }
+}
+
+function updateCountdown() {
+    if (newYearTime === null) {
+        return;
+    }
+
+    const currentTime = Date.now() + serverTimeOffset;
+
+    const remainingTime = Math.max(0, newYearTime - currentTime);
+    const totalSeconds = Math.ceil(remainingTime / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+    if (remainingTime === 0) {
+        clearInterval(countdownInterval);
+    }
+}
+
+initializeCountdown();
