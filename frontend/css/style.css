@@ -322,3 +322,54 @@ input[type="range"] {
         margin-left: auto;
     }
 }
+
+/* Tree selection cards */
+
+.tree-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tree-options button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px;
+    background-color: rgba(18, 56, 43, 0.65);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.tree-options button img {
+    display: block;
+    width: 100%;
+    height: 85px;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+.tree-options button span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tree-options button:hover {
+    background-color: rgba(36, 90, 65, 0.8);
+    border-color: rgba(212, 175, 55, 0.8);
+}
+
+.tree-options button.active {
+    background-color: rgba(36, 90, 65, 0.85);
+    border-color: #d4af37;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    color: #d4af37;
+}
