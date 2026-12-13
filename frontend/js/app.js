@@ -1,23 +1,5 @@
 const API_BASE_URL = "http://localhost:5271/api";
 
-async function loadTreeDesigns() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/tree-designs`);
-
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
-        }
-
-        const treeDesigns = await response.json();
-
-        console.log("Gespeicherte Weihnachtsbäume:", treeDesigns);
-    } catch (error) {
-        console.error("Fehler beim Laden der Weihnachtsbäume:", error);
-    }
-}
-
-loadTreeDesigns();
-
 // Tree selection
 
 const treeImages = {
@@ -611,3 +593,190 @@ async function saveTreeDesign() {
 }
 
 saveDesignButton.addEventListener("click", saveTreeDesign);
+
+// Saved tree designs
+
+const showDesignsButton = document.getElementById("show-designs");
+const savedDesignsDialog = document.getElementById("saved-designs-dialog");
+const closeDesignsButton = document.getElementById("close-designs");
+const savedDesignsList = document.getElementById("saved-designs-list");
+const savedDesignsStatus = document.getElementById("saved-designs-status");
+
+async function loadTreeDesigns() {
+    savedDesignsList.replaceChildren();
+    savedDesignsStatus.textContent = "Weihnachtsbäume werden geladen ...";
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/tree-designs`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const treeDesigns = await response.json();
+
+        if (treeDesigns.length === 0) {
+            savedDesignsStatus.textContent =
+                "Du hast noch keine Weihnachtsbäume gespeichert.";
+            return;
+        }
+
+        savedDesignsStatus.textContent = "";
+
+        renderSavedDesigns(treeDesigns);
+    } catch (error) {
+        console.error("Fehler beim Laden der Weihnachtsbäume:", error);
+
+        savedDesignsStatus.textContent =
+            "Deine Weihnachtsbäume konnten nicht geladen werden.";
+    }
+}
+
+showDesignsButton.addEventListener("click", () => {
+    savedDesignsDialog.showModal();
+    loadTreeDesigns();
+});
+
+closeDesignsButton.addEventListener("click", () => {
+    savedDesignsDialog.close();
+});
+
+function renderSavedDesigns(treeDesigns) {
+    savedDesignsList.replaceChildren();
+
+    treeDesigns.forEach(design => {
+        const card = document.createElement("article");
+        card.classList.add("saved-design-card");
+
+        const image = document.createElement("img");
+        image.src = treeImages[design.treeType];
+        image.alt = `Die ${design.treeType}`;
+        image.draggable = false;
+
+        const title = document.createElement("h3");
+        title.textContent = design.name;
+
+        const date = document.createElement("p");
+        date.classList.add("saved-design-date");
+        date.textContent = new Date(
+            design.createdAt
+        ).toLocaleDateString("de-DE");
+
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.textContent = "Öffnen";
+
+        openButton.addEventListener("click", () => {
+            openTreeDesign(design.id);
+        });
+
+        card.append(image, title, date, openButton);
+        savedDesignsList.appendChild(card);
+    });
+}
+
+async function openTreeDesign(id) {
+    savedDesignsStatus.textContent =
+        "Weihnachtsbaum wird geladen ...";
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/tree-designs/${id}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const design = await response.json();
+
+        restoreTreeDesign(design);
+
+        savedDesignsStatus.textContent = "";
+        savedDesignsDialog.close();
+    } catch (error) {
+        console.error("Fehler beim Öffnen:", error);
+
+        savedDesignsStatus.textContent =
+            "Der Weihnachtsbaum konnte nicht geöffnet werden.";
+    }
+}
+
+function findDecorationVariant(type, color) {
+    for (const category of decorationCatalog) {
+        const variant = category.variants.find(item =>
+            (item.type || category.type) === type &&
+            item.color === color
+        );
+
+        if (variant) {
+            return {
+                type: type,
+                color: color,
+                image: variant.image
+                    ? `assets/decorations/${category.folder}/${variant.image}`
+                    : null,
+                lightColor: variant.lightColor || null
+            };
+        }
+    }
+
+    return null;
+}
+
+function restoreTreeDesign(design) {
+    currentDesignId = design.id;
+    designNameInput.value = design.name;
+
+    placedDecorations = [];
+    selectedDecoration = null;
+    selectedDecorationVariant = null;
+    selectedLightChain = null;
+
+    selectTree(design.treeType);
+
+    for (const decoration of design.decorations) {
+        const variant = findDecorationVariant(
+            decoration.type,
+            decoration.color
+        );
+
+        if (!variant) {
+            console.warn("Unbekannte Dekoration:", decoration);
+            continue;
+        }
+
+        if (decoration.type === "LightChain") {
+            selectedLightChain = {
+                color: decoration.color,
+                lightColor: variant.lightColor,
+                isEnabled: decoration.isEnabled
+            };
+        } else {
+            placedDecorations.push({
+                ...variant,
+                positionX: decoration.positionX,
+                positionY: decoration.positionY,
+                scale: decoration.scale,
+                rotation: decoration.rotation
+            });
+        }
+    }
+
+    renderDecorations();
+
+    renderLightChain(
+        selectedTreeType,
+        selectedLightChain?.lightColor ?? null,
+        selectedLightChain?.isEnabled ?? false
+    );
+
+    selectedDecorationCategory = null;
+
+    renderDecorationCategories();
+    colorOptions.replaceChildren();
+
+    updateDecorationSettings();
+    updateDecorationControls();
+    updateLightChainControls();
+}

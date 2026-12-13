@@ -656,3 +656,123 @@ input[type="range"] {
 #remove-light-chain {
     background-color: transparent !important;
 }
+
+/* Saved tree designs dialog */
+
+.saved-designs-dialog {
+    width: min(760px, 92vw);
+    max-height: 85vh;
+    margin: auto;
+    padding: 28px;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #12382B, #071A14);
+    color: var(--color-text);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.15);
+}
+
+.saved-designs-dialog::backdrop {
+    background: rgba(0, 10, 7, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--color-champagne);
+}
+
+.dialog-close {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+    color: var(--color-champagne);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.dialog-close:hover {
+    background: rgba(212, 175, 55, 0.15);
+}
+
+.dialog-description {
+    margin-bottom: 24px;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.saved-designs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.saved-design-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(7, 26, 20, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.saved-design-card:hover {
+    border-color: var(--color-gold);
+}
+
+.saved-design-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.saved-design-card h3 {
+    margin: 0;
+    color: var(--color-champagne);
+    overflow-wrap: anywhere;
+}
+
+.saved-design-date {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.saved-design-card button {
+    width: 100%;
+    margin-top: auto;
+    padding: 10px;
+    background: var(--color-green);
+    color: var(--color-champagne);
+    border: 1px solid var(--color-gold);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.saved-design-card button:hover {
+    background: var(--color-panel);
+}
+
+#saved-designs-status {
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+#saved-designs-status:not(:empty) {
+    margin-top: 20px;
+}
