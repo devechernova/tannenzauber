@@ -86,13 +86,19 @@
             <div id="decoration-options"></div>
 
             <section class="decoration-settings">
-              <h3>Variante</h3>
+                <h3>Variante</h3>
                 <div id="color-options"></div>
 
-                <label for="decoration-scale">Größe</label>
+                <div class="decoration-setting-header">
+                    <label for="decoration-scale">Größe</label>
+                    <output id="decoration-scale-value" for="decoration-scale">100%</output>
+                </div>
                 <input type="range" id="decoration-scale" min="0.5" max="2" step="0.1" value="1">
 
-                <label for="decoration-rotation">Drehung</label>
+                <div class="decoration-setting-header">
+                    <label for="decoration-rotation">Drehung</label>
+                    <output id="decoration-rotation-value" for="decoration-rotation">0°</output>
+                </div>
                 <input type="range" id="decoration-rotation" min="0" max="360" step="1" value="0">
 
                 <button type="button" id="remove-decoration">

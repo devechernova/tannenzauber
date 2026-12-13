@@ -62,7 +62,20 @@ const colorOptions = document.getElementById("color-options");
 let selectedDecorationCategory = null;
 let selectedDecorationVariant = null;
 
+// Decoration placement
+
+const treeCanvas = document.getElementById("tree-canvas");
+const decorationLayer = document.getElementById("decoration-layer");
+
+let placedDecorations = [];
+let selectedDecoration = null;
+
 function selectDecorationVariant(category, variant) {
+    selectedDecoration = null;
+
+    updateDecorationSettings();
+    renderDecorations();
+
     selectedDecorationVariant = {
         type: variant.type || category.type,
         color: variant.color,
@@ -199,4 +212,193 @@ function renderDecorationVariants(categoryType) {
         colorOptions.appendChild(button);
     });
 }
+
+function renderDecorations() {
+    decorationLayer.replaceChildren();
+
+    placedDecorations.forEach(decoration => {
+        if (!decoration.image) {
+            return;
+        }
+
+        const image = document.createElement("img");
+
+        image.src = decoration.image;
+        image.alt = decoration.type;
+        image.classList.add("placed-decoration");
+        image.draggable = false;
+
+        image.style.left = `${decoration.positionX * 100}%`;
+        image.style.top = `${decoration.positionY * 100}%`;
+
+        image.style.transform =
+            `translate(-50%, -50%) rotate(${decoration.rotation}deg) scale(${decoration.scale})`;
+
+        image.classList.toggle(
+            "selected",
+            decoration === selectedDecoration
+        );
+
+        image.addEventListener("pointerdown", event => {
+            startDecorationDrag(event, decoration, image);
+        });
+
+        image.addEventListener("click", event => {
+            event.stopPropagation();
+        });
+
+        decorationLayer.appendChild(image);
+    });
+}
+
+function addDecoration(event) {
+    if (!selectedDecorationVariant) {
+        return;
+    }
+
+    if (
+        selectedDecorationVariant.type === "TreeTopper" ||
+        selectedDecorationVariant.type === "LightChain"
+    ) {
+        return;
+    }
+
+    if (event.target.closest(".placed-decoration")) {
+        return;
+    }
+
+    const rect = decorationLayer.getBoundingClientRect();
+
+    const positionX = (event.clientX - rect.left) / rect.width;
+    const positionY = (event.clientY - rect.top) / rect.height;
+
+    const decoration = {
+        ...selectedDecorationVariant,
+        positionX: positionX,
+        positionY: positionY,
+        scale: 1,
+        rotation: 0
+    };
+
+    placedDecorations.push(decoration);
+    selectedDecoration = decoration;
+
+    updateDecorationSettings();
+    renderDecorations();
+}
+
+treeCanvas.addEventListener("click", addDecoration);
+
+function startDecorationDrag(event, decoration, image) {
+    if (event.button !== 0) {
+        return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    selectedDecoration = decoration;
+
+    updateDecorationSettings();
+
+    decorationLayer.querySelectorAll(".placed-decoration")
+        .forEach(element => {
+            element.classList.toggle("selected", element === image);
+        });
+
+    const rect = decorationLayer.getBoundingClientRect();
+
+    const offsetX =
+        event.clientX - rect.left - decoration.positionX * rect.width;
+
+    const offsetY =
+        event.clientY - rect.top - decoration.positionY * rect.height;
+
+    image.setPointerCapture(event.pointerId);
+
+    function moveDecoration(event) {
+        const positionX =
+            (event.clientX - rect.left - offsetX) / rect.width;
+
+        const positionY =
+            (event.clientY - rect.top - offsetY) / rect.height;
+
+        decoration.positionX = Math.max(0, Math.min(1, positionX));
+        decoration.positionY = Math.max(0, Math.min(1, positionY));
+
+        image.style.left = `${decoration.positionX * 100}%`;
+        image.style.top = `${decoration.positionY * 100}%`;
+    }
+
+    function stopDecorationDrag() {
+        image.removeEventListener("pointermove", moveDecoration);
+        image.removeEventListener("pointerup", stopDecorationDrag);
+        image.removeEventListener("pointercancel", stopDecorationDrag);
+    }
+
+    image.addEventListener("pointermove", moveDecoration);
+    image.addEventListener("pointerup", stopDecorationDrag);
+    image.addEventListener("pointercancel", stopDecorationDrag);
+}
+
+const removeDecorationButton =
+    document.getElementById("remove-decoration");
+
+function removeSelectedDecoration() {
+    if (!selectedDecoration) return;
+
+    placedDecorations = placedDecorations.filter(
+        decoration => decoration !== selectedDecoration
+    );
+
+    selectedDecoration = null;
+
+    updateDecorationSettings();
+    renderDecorations();
+}
+
+removeDecorationButton.addEventListener(
+    "click",
+    removeSelectedDecoration
+);
+
+const decorationScaleInput = document.getElementById("decoration-scale");
+const decorationScaleValue = document.getElementById("decoration-scale-value");
+
+decorationScaleInput.addEventListener("input", () => {
+    if (!selectedDecoration) return;
+
+    selectedDecoration.scale = Number(decorationScaleInput.value);
+    decorationScaleValue.textContent =
+        `${Math.round(selectedDecoration.scale * 100)}%`;
+
+    renderDecorations();
+});
+
+const decorationRotationInput = document.getElementById("decoration-rotation");
+const decorationRotationValue = document.getElementById("decoration-rotation-value");
+
+decorationRotationInput.addEventListener("input", () => {
+    if (!selectedDecoration) return;
+
+    selectedDecoration.rotation = Number(decorationRotationInput.value);
+    decorationRotationValue.textContent =
+        `${selectedDecoration.rotation}°`;
+
+    renderDecorations();
+});
+
+function updateDecorationSettings() {
+    const scale = selectedDecoration?.scale ?? 1;
+    const rotation = selectedDecoration?.rotation ?? 0;
+
+    decorationScaleInput.value = String(scale);
+    decorationScaleValue.textContent =
+        `${Math.round(scale * 100)}%`;
+
+    decorationRotationInput.value = String(rotation);
+    decorationRotationValue.textContent =
+        `${rotation}°`;
+}
+
 renderDecorationCategories();

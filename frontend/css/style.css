@@ -1,3 +1,21 @@
+/* Local fonts */
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../assets/fonts/cormorant-garamond/CormorantGaramond-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../assets/fonts/montserrat/Montserrat-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 :root {
     --color-background: #071A14;
     --color-panel: #12382B;
@@ -139,6 +157,11 @@ input:focus-visible {
 #decoration-layer {
     position: absolute;
     inset: 0;
+}
+
+#decoration-layer {
+    z-index: 2;
+    pointer-events: none;
 }
 
 #tree-preview {
@@ -501,4 +524,53 @@ input[type="range"] {
     background-color: var(--light-color);
     box-shadow: 0 0 8px var(--light-color),
                 0 0 16px var(--light-color);
+}
+
+/* Placed decorations */
+
+.placed-decoration {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    -webkit-user-drag: none;
+}
+
+.placed-decoration:active {
+    cursor: grabbing;
+}
+
+.placed-decoration.selected {
+    outline: 1px dashed #D4AF37;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Decoration setting values */
+
+.decoration-setting-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#decoration-scale-value,
+#decoration-rotation-value {
+    color: var(--color-gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.decoration-settings label {
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-size: 1.17rem;
+    font-weight: 600;
 }
