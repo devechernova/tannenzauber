@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tannenzauber</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/decorations.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
+
 <body>
     <header class="app-header">
         <h1>Tannenzauber</h1>
@@ -44,26 +47,26 @@
             <h2>Baum auswählen</h2>
 
             <div class="tree-options">
-    <button type="button" data-tree-type="Kugelige">
-        <img src="assets/trees/kugelige.webp" alt="" draggable="false">
-        <span>Die Kugelige</span>
-    </button>
+                <button type="button" data-tree-type="Kugelige">
+                    <img src="assets/trees/kugelige.webp" alt="" draggable="false">
+                    <span>Die Kugelige</span>
+                </button>
 
-    <button type="button" data-tree-type="Elegante">
-        <img src="assets/trees/elegante.webp" alt="" draggable="false">
-        <span>Die Elegante</span>
-    </button>
+                <button type="button" data-tree-type="Elegante">
+                    <img src="assets/trees/elegante.webp" alt="" draggable="false">
+                    <span>Die Elegante</span>
+                </button>
 
-    <button type="button" data-tree-type="Wilde">
-        <img src="assets/trees/wilde.webp" alt="" draggable="false">
-        <span>Die Wilde</span>
-    </button>
+                <button type="button" data-tree-type="Wilde">
+                    <img src="assets/trees/wilde.webp" alt="" draggable="false">
+                    <span>Die Wilde</span>
+                </button>
 
-    <button type="button" data-tree-type="Verschneite">
-        <img src="assets/trees/verschneite.webp" alt="" draggable="false">
-        <span>Die Verschneite</span>
-    </button>
-</div>
+                <button type="button" data-tree-type="Verschneite">
+                    <img src="assets/trees/verschneite.webp" alt="" draggable="false">
+                    <span>Die Verschneite</span>
+                </button>
+            </div>
         </aside>
 
         <section class="tree-workspace">
@@ -71,13 +74,8 @@
 
             <div id="tree-canvas" class="tree-canvas">
                 <div id="tree-preview">
-    <img
-        id="tree-image"
-        src="assets/trees/kugelige.webp"
-        alt="Die Kugelige"
-        draggable="false"
-    >
-</div>
+                    <img id="tree-image" src="assets/trees/kugelige.webp" alt="Die Kugelige" draggable="false">
+                </div>
                 <div id="decoration-layer"></div>
             </div>
         </section>
@@ -92,24 +90,10 @@
                 <div id="color-options"></div>
 
                 <label for="decoration-scale">Größe</label>
-                <input
-                    type="range"
-                    id="decoration-scale"
-                    min="0.5"
-                    max="2"
-                    step="0.1"
-                    value="1"
-                >
+                <input type="range" id="decoration-scale" min="0.5" max="2" step="0.1" value="1">
 
                 <label for="decoration-rotation">Drehung</label>
-                <input
-                    type="range"
-                    id="decoration-rotation"
-                    min="0"
-                    max="360"
-                    step="1"
-                    value="0"
-                >
+                <input type="range" id="decoration-rotation" min="0" max="360" step="1" value="0">
 
                 <button type="button" id="remove-decoration">
                     Dekoration entfernen
@@ -123,13 +107,7 @@
             Name deines Weihnachtsbaums
         </label>
 
-        <input
-            type="text"
-            id="design-name"
-            maxlength="100"
-            placeholder="Gib deinem Baum einen Namen"
-            required
-        >
+        <input type="text" id="design-name" maxlength="100" placeholder="Gib deinem Baum einen Namen" required>
 
         <button type="button" id="save-design">
             Speichern
@@ -144,4 +122,5 @@
         <p>Ein Baum. Deine Kreativität. Ein Geheimnis.</p>
     </footer>
 </body>
+
 </html>
