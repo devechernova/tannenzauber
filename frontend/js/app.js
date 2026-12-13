@@ -27,6 +27,13 @@ const treeImages = {
     Verschneite: "assets/trees/verschneite.webp"
 };
 
+const treeTopPositions = {
+    Kugelige: { x: 0.500, y: 0.055 },
+    Elegante: { x: 0.500, y: 0.043 },
+    Wilde: { x: 0.510, y: 0.052 },
+    Verschneite: { x: 0.500, y: 0.044 }
+};
+
 const treeButtons = document.querySelectorAll("[data-tree-type]");
 const treeImage = document.getElementById("tree-image");
 
@@ -97,6 +104,9 @@ function selectDecorationVariant(category, variant) {
         button.classList.toggle("active", isActive);
         button.setAttribute("aria-pressed", String(isActive));
     });
+    if (selectedDecorationVariant.type === "TreeTopper") {
+        addTreeTopper();
+    }
 }
 
 function renderDecorationCategories() {
@@ -249,6 +259,28 @@ function renderDecorations() {
 
         decorationLayer.appendChild(image);
     });
+}
+
+function addTreeTopper() {
+    const position = treeTopPositions[selectedTreeType];
+
+    placedDecorations = placedDecorations.filter(
+        decoration => decoration.type !== "TreeTopper"
+    );
+
+    const decoration = {
+        ...selectedDecorationVariant,
+        positionX: position.x,
+        positionY: position.y,
+        scale: 1,
+        rotation: 0
+    };
+
+    placedDecorations.push(decoration);
+    selectedDecoration = decoration;
+
+    updateDecorationSettings();
+    renderDecorations();
 }
 
 function addDecoration(event) {
