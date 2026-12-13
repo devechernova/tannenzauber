@@ -38,6 +38,7 @@ const treeButtons = document.querySelectorAll("[data-tree-type]");
 const treeImage = document.getElementById("tree-image");
 
 let selectedTreeType = "Kugelige";
+let selectedLightChain = null;
 
 function selectTree(treeType) {
     selectedTreeType = treeType;
@@ -51,6 +52,13 @@ function selectTree(treeType) {
         button.classList.toggle("active", isActive);
         button.setAttribute("aria-pressed", String(isActive));
     });
+    if (selectedLightChain) {
+        renderLightChain(
+            selectedTreeType,
+            selectedLightChain.lightColor,
+            selectedLightChain.isEnabled
+        );
+    }
 }
 
 treeButtons.forEach(button => {
@@ -76,6 +84,7 @@ const decorationLayer = document.getElementById("decoration-layer");
 
 let placedDecorations = [];
 let selectedDecoration = null;
+
 
 function selectDecorationVariant(category, variant) {
     selectedDecoration = null;
@@ -106,6 +115,19 @@ function selectDecorationVariant(category, variant) {
     });
     if (selectedDecorationVariant.type === "TreeTopper") {
         addTreeTopper();
+    } else if (selectedDecorationVariant.type === "LightChain") {
+        selectedLightChain = {
+            color: selectedDecorationVariant.color,
+            lightColor: selectedDecorationVariant.lightColor,
+            isEnabled: true
+        };
+
+        renderLightChain(
+            selectedTreeType,
+            selectedLightChain.lightColor
+        );
+
+        updateLightChainControls();
     }
 }
 
@@ -173,6 +195,29 @@ function selectDecorationCategory(categoryType) {
         button.setAttribute("aria-pressed", String(isActive));
     });
     renderDecorationVariants(categoryType);
+    updateDecorationControls();
+}
+
+function updateDecorationControls() {
+    const isLightChain = selectedDecorationCategory === "LightChain";
+
+    document.getElementById("light-chain-controls").hidden =
+        !isLightChain;
+
+    document.querySelectorAll(".decoration-setting-header")
+        .forEach(element => {
+            element.hidden = isLightChain;
+            element.style.display = isLightChain ? "none" : "";
+        });
+
+    document.getElementById("decoration-scale").hidden =
+        isLightChain;
+
+    document.getElementById("decoration-rotation").hidden =
+        isLightChain;
+
+    document.getElementById("remove-decoration").hidden =
+        isLightChain;
 }
 
 function renderDecorationVariants(categoryType) {
@@ -434,3 +479,53 @@ function updateDecorationSettings() {
 }
 
 renderDecorationCategories();
+
+const toggleLightChainButton =
+    document.getElementById("toggle-light-chain");
+
+const removeLightChainButton =
+    document.getElementById("remove-light-chain");
+
+function updateLightChainControls() {
+    toggleLightChainButton.disabled = !selectedLightChain;
+    removeLightChainButton.disabled = !selectedLightChain;
+
+    toggleLightChainButton.textContent =
+        selectedLightChain?.isEnabled
+            ? "Lichter ausschalten"
+            : "Lichter einschalten";
+}
+
+function toggleLightChain() {
+    if (!selectedLightChain) return;
+
+    selectedLightChain.isEnabled = !selectedLightChain.isEnabled;
+
+    renderLightChain(
+        selectedTreeType,
+        selectedLightChain.lightColor,
+        selectedLightChain.isEnabled
+    );
+
+    updateLightChainControls();
+}
+
+function removeLightChain() {
+    selectedLightChain = null;
+    selectedDecorationVariant = null;
+
+    renderLightChain(selectedTreeType, null);
+
+    colorOptions.querySelectorAll(".decoration-variant")
+        .forEach(button => {
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        });
+
+    updateLightChainControls();
+}
+
+toggleLightChainButton.addEventListener("click", toggleLightChain);
+removeLightChainButton.addEventListener("click", removeLightChain);
+
+updateLightChainControls();

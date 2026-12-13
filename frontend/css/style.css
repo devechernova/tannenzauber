@@ -472,7 +472,7 @@ input[type="range"] {
     border-radius: 50%;
     background-color: #FFD78A;
     box-shadow: 0 0 5px #FFD78A,
-                0 0 10px #FFD78A;
+        0 0 10px #FFD78A;
 }
 
 .preview-light:nth-child(even) {
@@ -523,7 +523,7 @@ input[type="range"] {
     border-radius: 50%;
     background-color: var(--light-color);
     box-shadow: 0 0 8px var(--light-color),
-                0 0 16px var(--light-color);
+        0 0 16px var(--light-color);
 }
 
 /* Placed decorations */
@@ -573,4 +573,86 @@ input[type="range"] {
     font-family: var(--font-heading);
     font-size: 1.17rem;
     font-weight: 600;
+}
+
+/* Christmas light chains */
+#light-chain-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#decoration-layer {
+    z-index: 2;
+}
+
+.light-bulb {
+    fill: color-mix(in srgb, var(--light-color) 65%, white 35%);
+    stroke: var(--light-color);
+    stroke-width: 0.15;
+    filter: drop-shadow(0 0 2px var(--light-color))
+            drop-shadow(0 0 5px var(--light-color)) 
+            drop-shadow(0 0 9px var(--light-color));
+    animation: light-twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.light-bulb.is-off {
+    fill: #B5BDB8;
+    stroke: #101510;
+    stroke-width: 0.25;
+    filter: none;
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes light-twinkle {
+    0% {
+        opacity: 0.65;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Light chain controls */
+#light-chain-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#light-chain-controls[hidden] {
+    display: none;
+}
+
+#light-chain-controls button {
+    width: 100%;
+    padding: 10px 8px;
+    background-color: var(--color-green);
+    color: var(--color-text);
+    border: 1px solid var(--color-gold);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+#light-chain-controls button:hover {
+    background-color: #2C7052;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+#light-chain-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#remove-light-chain {
+    background-color: transparent !important;
 }

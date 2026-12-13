@@ -7,6 +7,7 @@
     <title>Tannenzauber</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/decorations.js" defer></script>
+    <script src="js/light-chains.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 
@@ -76,6 +77,7 @@
                 <div id="tree-preview">
                     <img id="tree-image" src="assets/trees/kugelige.webp" alt="Die Kugelige" draggable="false">
                 </div>
+                <svg id="light-chain-layer" aria-hidden="true"></svg>
                 <div id="decoration-layer"></div>
             </div>
         </section>
@@ -88,6 +90,15 @@
             <section class="decoration-settings">
                 <h3>Variante</h3>
                 <div id="color-options"></div>
+                <div id="light-chain-controls" hidden>
+                    <button type="button" id="toggle-light-chain">
+                        Lichter ausschalten
+                    </button>
+
+                    <button type="button" id="remove-light-chain">
+                        Lichterkette entfernen
+                    </button>
+                </div>
 
                 <div class="decoration-setting-header">
                     <label for="decoration-scale">Größe</label>
