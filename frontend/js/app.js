@@ -17,3 +17,39 @@ async function loadTreeDesigns() {
 }
 
 loadTreeDesigns();
+
+// Tree selection
+
+const treeImages = {
+    Kugelige: "assets/trees/kugelige.webp",
+    Elegante: "assets/trees/elegante.webp",
+    Wilde: "assets/trees/wilde.webp",
+    Verschneite: "assets/trees/verschneite.webp"
+};
+
+const treeButtons = document.querySelectorAll("[data-tree-type]");
+const treeImage = document.getElementById("tree-image");
+
+let selectedTreeType = "Kugelige";
+
+function selectTree(treeType) {
+    selectedTreeType = treeType;
+
+    treeImage.src = treeImages[treeType];
+    treeImage.alt = `Die ${treeType}`;
+
+    treeButtons.forEach(button => {
+        const isActive = button.dataset.treeType === treeType;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+}
+
+treeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        selectTree(button.dataset.treeType);
+    });
+});
+
+selectTree(selectedTreeType);

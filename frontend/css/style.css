@@ -143,6 +143,28 @@ input:focus-visible {
     inset: 0;
 }
 
+#tree-preview {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 20px;
+    pointer-events: none;
+}
+
+#tree-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    user-select: none;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+}
+
+#decoration-layer {
+    z-index: 1;
+}
+
 .decoration-settings {
     display: flex;
     flex-direction: column;
