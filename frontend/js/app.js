@@ -675,15 +675,15 @@ function renderSavedDesigns(treeDesigns) {
         });
 
         const deleteButton = document.createElement("button");
-deleteButton.type = "button";
-deleteButton.textContent = "Löschen";
-deleteButton.classList.add("delete-design-button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Löschen";
+        deleteButton.classList.add("delete-design-button");
 
-deleteButton.addEventListener("click", () => {
-    deleteTreeDesign(design.id, design.name);
-});
+        deleteButton.addEventListener("click", () => {
+            deleteTreeDesign(design.id, design.name);
+        });
 
-card.append(image, title, date, openButton, deleteButton);
+        card.append(image, title, date, openButton, deleteButton);
         savedDesignsList.appendChild(card);
     });
 }
@@ -816,7 +816,7 @@ async function deleteTreeDesign(id, name) {
         }
 
         if (currentDesignId === id) {
-            currentDesignId = null;
+            resetTreeDesign();
         }
 
         await loadTreeDesigns();
@@ -828,3 +828,39 @@ async function deleteTreeDesign(id, name) {
         alert("Der Weihnachtsbaum konnte nicht gelöscht werden.");
     }
 }
+
+// New tree design
+const newDesignButton = document.getElementById("new-design");
+
+function resetTreeDesign() {
+    currentDesignId = null;
+    designNameInput.value = "";
+
+    placedDecorations = [];
+    selectedDecoration = null;
+    selectedDecorationCategory = null;
+    selectedDecorationVariant = null;
+    selectedLightChain = null;
+
+    selectTree("Kugelige");
+
+    renderDecorations();
+    renderLightChain(selectedTreeType, null);
+    renderDecorationCategories();
+
+    colorOptions.replaceChildren();
+
+    updateDecorationSettings();
+    updateDecorationControls();
+    updateLightChainControls();
+}
+
+newDesignButton.addEventListener("click", () => {
+    const confirmed = confirm(
+        "Möchtest du einen neuen Weihnachtsbaum gestalten? Nicht gespeicherte Änderungen gehen verloren."
+    );
+
+    if (confirmed) {
+        resetTreeDesign();
+    }
+});

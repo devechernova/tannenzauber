@@ -787,3 +787,7 @@ input[type="range"] {
 .saved-design-card .delete-design-button:hover {
     background: rgba(201, 108, 108, 0.15);
 }
+
+.design-actions {
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+}
