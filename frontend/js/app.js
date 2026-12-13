@@ -674,7 +674,16 @@ function renderSavedDesigns(treeDesigns) {
             openTreeDesign(design.id);
         });
 
-        card.append(image, title, date, openButton);
+        const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.textContent = "Löschen";
+deleteButton.classList.add("delete-design-button");
+
+deleteButton.addEventListener("click", () => {
+    deleteTreeDesign(design.id, design.name);
+});
+
+card.append(image, title, date, openButton, deleteButton);
         savedDesignsList.appendChild(card);
     });
 }
@@ -783,4 +792,39 @@ function restoreTreeDesign(design) {
     updateDecorationSettings();
     updateDecorationControls();
     updateLightChainControls();
+}
+
+async function deleteTreeDesign(id, name) {
+    const confirmed = confirm(
+        `Möchtest du den Weihnachtsbaum "${name}" wirklich löschen?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/tree-designs/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        if (currentDesignId === id) {
+            currentDesignId = null;
+        }
+
+        await loadTreeDesigns();
+
+        alert("Dein Weihnachtsbaum wurde erfolgreich gelöscht!");
+    } catch (error) {
+        console.error("Fehler beim Löschen:", error);
+
+        alert("Der Weihnachtsbaum konnte nicht gelöscht werden.");
+    }
 }

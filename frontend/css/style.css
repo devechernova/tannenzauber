@@ -776,3 +776,14 @@ input[type="range"] {
 #saved-designs-status:not(:empty) {
     margin-top: 20px;
 }
+
+.saved-design-card .delete-design-button {
+    margin-top: 0;
+    background: transparent;
+    border: 1px solid #C96C6C;
+    color: #E58A8A;
+}
+
+.saved-design-card .delete-design-button:hover {
+    background: rgba(201, 108, 108, 0.15);
+}
