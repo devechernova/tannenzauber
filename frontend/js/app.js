@@ -529,3 +529,85 @@ toggleLightChainButton.addEventListener("click", toggleLightChain);
 removeLightChainButton.addEventListener("click", removeLightChain);
 
 updateLightChainControls();
+
+// Tree design persistence
+
+const designNameInput = document.getElementById("design-name");
+const saveDesignButton = document.getElementById("save-design");
+
+let currentDesignId = null;
+
+function collectDesignData() {
+    const decorations = placedDecorations.map(decoration => ({
+        type: decoration.type,
+        color: decoration.color,
+        positionX: decoration.positionX,
+        positionY: decoration.positionY,
+        scale: decoration.scale,
+        rotation: decoration.rotation,
+        isEnabled: true
+    }));
+
+    if (selectedLightChain) {
+        decorations.push({
+            type: "LightChain",
+            color: selectedLightChain.color,
+            positionX: 0,
+            positionY: 0,
+            scale: 1,
+            rotation: 0,
+            isEnabled: selectedLightChain.isEnabled
+        });
+    }
+
+    return {
+        name: designNameInput.value.trim(),
+        treeType: selectedTreeType,
+        decorations: decorations
+    };
+}
+
+async function saveTreeDesign() {
+    const designData = collectDesignData();
+
+    if (!designData.name) {
+        alert("Bitte gib deinem Weihnachtsbaum einen Namen.");
+        designNameInput.focus();
+        return;
+    }
+
+    if (currentDesignId !== null) {
+        alert("Dieser Weihnachtsbaum wurde bereits gespeichert.");
+        return;
+    }
+
+    saveDesignButton.disabled = true;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/tree-designs`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(designData)
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const savedDesign = await response.json();
+
+        currentDesignId = savedDesign.id;
+
+        alert("Dein Weihnachtsbaum wurde erfolgreich gespeichert!");
+    } catch (error) {
+        console.error("Fehler beim Speichern:", error);
+
+        alert("Dein Weihnachtsbaum konnte nicht gespeichert werden.");
+    } finally {
+        saveDesignButton.disabled = false;
+    }
+}
+
+saveDesignButton.addEventListener("click", saveTreeDesign);
