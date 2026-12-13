@@ -263,6 +263,7 @@ function renderDecorations() {
         image.src = decoration.image;
         image.alt = decoration.type;
         image.classList.add("placed-decoration");
+        image.dataset.type = decoration.type;
         image.draggable = false;
 
         image.style.left = `${decoration.positionX * 100}%`;
@@ -924,7 +925,35 @@ function updateCountdown() {
 
     if (remainingTime === 0) {
         clearInterval(countdownInterval);
+        startNewYearLightShow();
     }
 }
 
 initializeCountdown();
+
+// New Year light show
+let newYearShowStarted = false;
+
+function startNewYearLightShow() {
+    if (newYearShowStarted) {
+        return;
+    }
+
+    newYearShowStarted = true;
+
+    renderLightChain(selectedTreeType, "#FFD78A", true);
+
+    lightChainLayer.classList.add("new-year-show");
+    treeCanvas.classList.add("new-year-show");
+
+    setTimeout(() => {
+        lightChainLayer.classList.remove("new-year-show");
+        treeCanvas.classList.remove("new-year-show");
+
+        renderLightChain(
+            selectedTreeType,
+            selectedLightChain?.lightColor ?? null,
+            selectedLightChain?.isEnabled ?? false
+        );
+    }, 30000);
+}

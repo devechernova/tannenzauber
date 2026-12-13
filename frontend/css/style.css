@@ -791,3 +791,58 @@ input[type="range"] {
 .design-actions {
     grid-template-columns: minmax(0, 1fr) repeat(3, auto);
 }
+
+/* New Year light show */
+#light-chain-layer.new-year-show .light-bulb {
+    animation: new-year-lights 4s ease-in-out infinite;
+    stroke: white;
+    stroke-width: 0.2;
+}
+
+@keyframes new-year-lights {
+    0%, 100% {
+        fill: #FFD78A;
+        filter: drop-shadow(0 0 8px #FFD78A);
+        opacity: 1;
+    }
+
+    20% {
+        fill: #C51E3A;
+        filter: drop-shadow(0 0 10px #C51E3A);
+        opacity: 0.7;
+    }
+
+    40% {
+        fill: #50C878;
+        filter: drop-shadow(0 0 12px #50C878);
+        opacity: 1;
+    }
+
+    60% {
+        fill: #397BFF;
+        filter: drop-shadow(0 0 10px #397BFF);
+        opacity: 0.7;
+    }
+
+    80% {
+        fill: #B65CFF;
+        filter: drop-shadow(0 0 12px #B65CFF);
+        opacity: 1;
+    }
+}
+
+#tree-canvas.new-year-show
+.placed-decoration[data-type="TreeTopper"] {
+    animation: new-year-star 2s ease-in-out infinite alternate;
+}
+
+@keyframes new-year-star {
+    from {
+        filter: drop-shadow(0 0 5px #FFD78A);
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px #FFD78A)
+                drop-shadow(0 0 30px #D4AF37);
+    }
+}
