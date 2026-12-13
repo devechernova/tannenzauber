@@ -16,6 +16,8 @@ public class Decoration
 
     public double Rotation { get; set; }
 
+    public bool IsEnabled { get; set; } = true;
+
     public int TreeDesignId { get; set; }
 
     public TreeDesign TreeDesign { get; set; } = null!;

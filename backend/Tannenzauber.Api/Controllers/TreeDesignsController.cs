@@ -43,7 +43,8 @@ public class TreeDesignsController : ControllerBase
                     PositionX = d.PositionX,
                     PositionY = d.PositionY,
                     Scale = d.Scale,
-                    Rotation = d.Rotation
+                    Rotation = d.Rotation,
+                    IsEnabled = d.IsEnabled
                 }).ToList()
             })
             .ToListAsync();
@@ -69,7 +70,8 @@ public class TreeDesignsController : ControllerBase
                     PositionX = d.PositionX,
                     PositionY = d.PositionY,
                     Scale = d.Scale,
-                    Rotation = d.Rotation
+                    Rotation = d.Rotation,
+                    IsEnabled = d.IsEnabled
                 }).ToList()
             })
             .FirstOrDefaultAsync();
@@ -110,7 +112,8 @@ public class TreeDesignsController : ControllerBase
                 PositionX = d.PositionX,
                 PositionY = d.PositionY,
                 Scale = d.Scale,
-                Rotation = d.Rotation
+                Rotation = d.Rotation,
+                IsEnabled = d.IsEnabled
             }).ToList(),
 
             FortuneAssignment = new FortuneAssignment
@@ -163,7 +166,8 @@ public class TreeDesignsController : ControllerBase
             PositionX = d.PositionX,
             PositionY = d.PositionY,
             Scale = d.Scale,
-            Rotation = d.Rotation
+            Rotation = d.Rotation,
+            IsEnabled = d.IsEnabled
         }).ToList();
 
         await _context.SaveChangesAsync();

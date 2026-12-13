@@ -27,6 +27,9 @@ namespace Tannenzauber.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("INTEGER");
+
                     b.Property<double>("PositionX")
                         .HasColumnType("REAL");
 

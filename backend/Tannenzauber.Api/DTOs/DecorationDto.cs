@@ -13,4 +13,6 @@ public class DecorationDto
     public double Scale { get; set; } = 1.0;
 
     public double Rotation { get; set; }
+
+    public bool IsEnabled { get; set; } = true;
 }
