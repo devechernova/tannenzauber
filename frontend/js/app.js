@@ -558,16 +558,17 @@ async function saveTreeDesign() {
         return;
     }
 
-    if (currentDesignId !== null) {
-        alert("Dieser Weihnachtsbaum wurde bereits gespeichert.");
-        return;
-    }
+    const isNewDesign = currentDesignId === null;
+
+    const url = isNewDesign
+        ? `${API_BASE_URL}/tree-designs`
+        : `${API_BASE_URL}/tree-designs/${currentDesignId}`;
 
     saveDesignButton.disabled = true;
 
     try {
-        const response = await fetch(`${API_BASE_URL}/tree-designs`, {
-            method: "POST",
+        const response = await fetch(url, {
+            method: isNewDesign ? "POST" : "PUT",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -578,11 +579,14 @@ async function saveTreeDesign() {
             throw new Error(`HTTP error: ${response.status}`);
         }
 
-        const savedDesign = await response.json();
+        if (isNewDesign) {
+            const savedDesign = await response.json();
+            currentDesignId = savedDesign.id;
 
-        currentDesignId = savedDesign.id;
-
-        alert("Dein Weihnachtsbaum wurde erfolgreich gespeichert!");
+            alert("Dein Weihnachtsbaum wurde erfolgreich gespeichert!");
+        } else {
+            alert("Deine Änderungen wurden erfolgreich gespeichert!");
+        }
     } catch (error) {
         console.error("Fehler beim Speichern:", error);
 
