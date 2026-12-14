@@ -877,3 +877,56 @@ input[type="range"] {
     font-weight: 600;
     margin-top: 16px;
 }
+
+/* New Year fortune */
+
+.fortune-section {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 28px;
+    text-align: center;
+    background: linear-gradient(135deg, #12382B, #071A14);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.fortune-section h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--color-champagne);
+    margin-bottom: 16px;
+}
+
+#fortune-message {
+    color: var(--color-text);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+#reveal-fortune {
+    padding: 12px 28px;
+    background: var(--color-gold);
+    color: var(--color-background);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#reveal-fortune:not(:disabled):hover {
+    background: var(--color-champagne);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+#reveal-fortune:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#fortune-message.revealed {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-champagne);
+}
+

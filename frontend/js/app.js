@@ -584,6 +584,8 @@ async function saveTreeDesign() {
             const savedDesign = await response.json();
             currentDesignId = savedDesign.id;
 
+            await updateFortuneStatus();
+
             alert("Dein Weihnachtsbaum wurde erfolgreich gespeichert!");
         } else {
             alert("Deine Änderungen wurden erfolgreich gespeichert!");
@@ -793,6 +795,7 @@ function restoreTreeDesign(design) {
     updateDecorationSettings();
     updateDecorationControls();
     updateLightChainControls();
+    updateFortuneStatus();
 }
 
 async function deleteTreeDesign(id, name) {
@@ -854,6 +857,7 @@ function resetTreeDesign() {
     updateDecorationSettings();
     updateDecorationControls();
     updateLightChainControls();
+    updateFortuneStatus();
 }
 
 newDesignButton.addEventListener("click", () => {
@@ -927,6 +931,7 @@ function updateCountdown() {
         clearInterval(countdownInterval);
         startNewYearLightShow();
         document.getElementById("new-year-greeting").hidden = false;
+        updateFortuneStatus();
     }
 }
 
@@ -958,3 +963,100 @@ function startNewYearLightShow() {
         );
     }, 30000);
 }
+
+// New Year fortune
+
+const fortuneMessage = document.getElementById("fortune-message");
+const revealFortuneButton = document.getElementById("reveal-fortune");
+
+async function updateFortuneStatus() {
+    const designId = currentDesignId;
+
+    revealFortuneButton.disabled = true;
+    fortuneMessage.classList.remove("revealed");
+
+    if (designId === null) {
+        fortuneMessage.textContent =
+            "Speichere deinen Weihnachtsbaum und entdecke zu Neujahr dein persönliches Geheimnis.";
+        return;
+    }
+
+    fortuneMessage.textContent = "Dein Geheimnis wird geladen ...";
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/tree-designs/${designId}/fortune`
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const fortune = await response.json();
+
+        if (currentDesignId !== designId) {
+            return;
+        }
+
+        if (fortune.isRevealed) {
+            fortuneMessage.textContent = fortune.text;
+            fortuneMessage.classList.add("revealed");
+        } else if (fortune.isAvailable) {
+            fortuneMessage.textContent =
+                "Es ist so weit! Dein Neujahrsgeheimnis wartet auf dich.";
+            revealFortuneButton.disabled = false;
+        } else {
+            fortuneMessage.textContent =
+                "Dein Geheimnis ist sicher verwahrt. Warte bis Neujahr!";
+        }
+    } catch (error) {
+        console.error("Fehler beim Laden des Geheimnisses:", error);
+
+        if (currentDesignId === designId) {
+            fortuneMessage.textContent =
+                "Dein Geheimnis konnte nicht geladen werden.";
+        }
+    }
+}
+
+async function revealFortune() {
+    const designId = currentDesignId;
+
+    if (designId === null) {
+        return;
+    }
+
+    revealFortuneButton.disabled = true;
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/tree-designs/${designId}/fortune/reveal`,
+            {
+                method: "POST"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const fortune = await response.json();
+
+        if (currentDesignId !== designId) {
+            return;
+        }
+
+        fortuneMessage.textContent = fortune.text;
+        fortuneMessage.classList.add("revealed");
+
+    } catch (error) {
+        console.error("Fehler beim Öffnen des Geheimnisses:", error);
+
+        if (currentDesignId === designId) {
+            alert("Dein Geheimnis konnte nicht geöffnet werden.");
+            await updateFortuneStatus();
+        }
+    }
+}
+
+revealFortuneButton.addEventListener("click", revealFortune);
