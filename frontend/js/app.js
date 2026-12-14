@@ -926,6 +926,7 @@ function updateCountdown() {
     if (remainingTime === 0) {
         clearInterval(countdownInterval);
         startNewYearLightShow();
+        document.getElementById("new-year-greeting").hidden = false;
     }
 }
 
